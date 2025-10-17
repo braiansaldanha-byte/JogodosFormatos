@@ -1,0 +1,233 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 3em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            flex: 1;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .drop-zones {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .drop-zone {
+            width: 150px;
+            height: 150px;
+            border: 3px dashed #ccc;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .drop-zone.drag-over {
+            border-color: #667eea;
+            background: #e8eaf6;
+            transform: scale(1.05);
+        }
+
+        .drop-zone.filled {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .drop-zone-label {
+            position: absolute;
+            bottom: -30px;
+            font-size: 0.9em;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .shapes-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 15px;
+        }
+
+        .shape {
+            cursor: grab;
+            transition: transform 0.2s;
+        }
+
+        .shape:active {
+            cursor: grabbing;
+        }
+
+        .shape:hover {
+            transform: scale(1.1);
+        }
+
+        .circle {
+            width: 80px;
+            height: 80px;
+            background: #ff6b6b;
+            border-radius: 50%;
+        }
+
+        .square {
+            width: 80px;
+            height: 80px;
+            background: #4ecdc4;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 80px solid #ffd93d;
+        }
+
+        .star {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 28px solid #a8e6cf;
+            position: relative;
+        }
+
+        .star:before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: -40px;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-top: 28px solid #a8e6cf;
+        }
+
+        .drop-shape {
+            width: 80px;
+            height: 80px;
+            pointer-events: none; 
+            opacity: 0.45;
+        }
+
+        .drop-shape.circle {
+            background: #bdbdbd; 
+            border-radius: 50%;
+        }
+
+        .drop-shape.square {
+            background: #bdbdbd; 
+        }
+
+        .drop-shape.triangle {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 80px solid #bdbdbd; 
+        }
+
+        .drop-shape.star {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 28px solid #bdbdbd; 
+            position: relative;
+        }
+
+        .drop-shape.star:before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: -40px;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-top: 28px solid #bdbdbd; 
+        }
+
+        .congratulations {
+            display: none;
+            text-align: center;
+            font-size: 2em;
+            color: #4caf50;
+            margin-top: 20px;
+            animation: bounce 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }

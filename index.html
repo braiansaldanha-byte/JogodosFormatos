@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Formatos</title>
+</head>
+<body>
+    <h1>🎮 Formatos</h1>
+    
+    <div class="game-container">
+        <div class="score">Pontuação: <span id="score">0</span>/4</div>
+        
+        <div class="drop-zones">
+            <div class="drop-zone" data-shape="circle">
+                <div class="drop-shape circle" aria-hidden="true"></div>
+            </div>
+            <div class="drop-zone" data-shape="square">
+                <div class="drop-shape square" aria-hidden="true"></div>
+            </div>
+            <div class="drop-zone" data-shape="triangle">
+                <div class="drop-shape triangle" aria-hidden="true"></div>
+            </div>
+            <div class="drop-zone" data-shape="star">
+                <div class="drop-shape star" aria-hidden="true"></div>
+            </div>
+        </div>
+
+        <div class="shapes-container" id="shapesContainer">
+            <div class="shape circle" draggable="true" data-shape="circle"></div>
+            <div class="shape square" draggable="true" data-shape="square"></div>
+            <div class="shape triangle" draggable="true" data-shape="triangle"></div>
+            <div class="shape star" draggable="true" data-shape="star"></div>
+        </div>
+
+        <div class="congratulations" id="congratulations">
+            🎉 Parabéns! Você completou o jogo! 🎉
+        </div>
+
+        <button class="reset-btn" onclick="resetGame()">Reiniciar Jogo</button>
+    </div>
+
+    <footer>
+        <p>Praticando Programação.</p>
+        <p><strong>Curso de Programação Front-End - SENAI RS</strong></p>
+        <p>DEV by Br@1@n</p>
+    </footer>
+<script src="script.js"></script>
+   
+</body>
+</html>
